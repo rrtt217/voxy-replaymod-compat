@@ -11,9 +11,7 @@ import me.cortex.voxy.common.Logger;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -46,7 +44,6 @@ public class MixinVoxyClientInstance {
             else{
                 newBasePath = basePath.resolve(serverNameOrIp.replace(":", "_"));
             }
-            LOGGER.info("Server Name/IP:{}", customServerName);
         } catch (IOException e) {
             LOGGER.error("Failed to load Replay File");
         }

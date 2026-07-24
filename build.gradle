@@ -50,6 +50,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	localRuntime "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+	localRuntime "maven.modrinth:chunky:1.5.3-fabric,${minecraft_version}"
 	implementation "maven.modrinth:voxy:${voxy_version}-fabric,${minecraft_version}"
 	implementation "maven.modrinth:replaymod:${replaymod_version}"
 }

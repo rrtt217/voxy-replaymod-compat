@@ -1,17 +1,18 @@
 {
-	"required": true,
-	"package": "xyz.rrtt217.voxyreplaycompat.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	},
-	"mixins": [
-		"MixinConnectionEventHandler",
-		"MixinVoxyClientInstance"
-	]
+  "required": true,
+  "package": "xyz.rrtt217.voxyreplaycompat.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "MixinConnectionEventHandler",
+    "MixinSectionSerializationStorage",
+    "MixinVoxyClientInstance"
+  ]
 }

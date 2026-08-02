@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -44,15 +44,28 @@ loom {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	mappings loom.officialMojangMappings()
+
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	localRuntime "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
-	localRuntime "maven.modrinth:chunky:1.5.3-fabric,${minecraft_version}"
-	implementation "maven.modrinth:voxy:${voxy_version}-fabric,${minecraft_version}"
-	implementation "maven.modrinth:replaymod:${replaymod_version}"
+	modLocalRuntime "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+	modLocalRuntime "maven.modrinth:chunky:${chunky_version}-fabric,${minecraft_version}"
+	modImplementation "maven.modrinth:voxy:${voxy_version}-fabric,${minecraft_version}"
+	modImplementation "maven.modrinth:replaymod:${replaymod_version}"
+
+
+	implementation 'redis.clients:jedis:5.1.0'
+	implementation('org.rocksdb:rocksdbjni:10.2.1')
+	implementation 'org.apache.commons:commons-pool2:2.12.0'
+	implementation 'org.lz4:lz4-java:1.8.0'
+	implementation('org.tukaani:xz:1.10')
+	implementation "org.lwjgl:lwjgl-lmdb:3.3.3"
+	implementation "org.lwjgl:lwjgl-zstd:3.3.3"
+	runtimeOnly "org.lwjgl:lwjgl-lmdb:3.3.3:natives-linux"
+	runtimeOnly "org.lwjgl:lwjgl-zstd:3.3.3:natives-linux"
 }
 
 processResources {
@@ -65,7 +78,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+	it.options.release = 21
 }
 
 java {
@@ -74,8 +87,8 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
 }
 
 jar {
